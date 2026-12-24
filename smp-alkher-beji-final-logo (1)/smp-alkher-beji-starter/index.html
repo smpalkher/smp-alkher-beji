@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Informasi SMP ALKHER BEJI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><img class="school-logo" src="assets/logo-sekolah.jpeg" alt="Logo SMP ALKHER BEJI"><div><b>SMP ALKHER BEJI</b><small>Sistem Informasi Sekolah</small></div></div>
+    <nav>
+      <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-page="students">♙ <span>Data Siswa</span></button>
+      <button class="nav" data-page="teachers">♧ <span>Data Guru</span></button>
+    </nav>
+    <div class="side-note">Prototype tahap awal<br><small>Versi 0.1</small></div>
+  </aside>
+  <main>
+    <header><div><p class="eyebrow">SISTEM INFORMASI SEKOLAH</p><h1 id="page-title">Dashboard</h1></div><div class="user-chip"><span class="avatar">A</span><span><b>Administrator</b><small>Mode demo</small></span></div></header>
+    <section id="dashboard" class="page">
+      <div class="welcome"><div><p class="eyebrow light">ASSALAMU’ALAIKUM WARAHMATULLAHI WABARAKATUH</p><h2>Selamat datang di<br>SMP ALKHER BEJI</h2><p>Kelola data sekolah dengan lebih tertata, mudah, dan terintegrasi.</p></div><div class="ornament">۞</div></div>
+      <div class="stats">
+        <article class="stat"><span>Total Siswa</span><strong id="student-count">0</strong><small>Data yang tersimpan di perangkat ini</small></article>
+        <article class="stat"><span>Total Guru</span><strong id="teacher-count">0</strong><small>Data yang tersimpan di perangkat ini</small></article>
+        <article class="stat"><span>Modul Aktif</span><strong>3</strong><small>Dashboard, siswa, dan guru</small></article>
+      </div>
+      <article class="panel"><div class="panel-head"><div><p class="eyebrow">MULAI PENGELOLAAN</p><h3>Modul administrasi</h3></div></div><div class="quick-links"><button data-go="students">＋ Tambah data siswa</button><button data-go="teachers">＋ Tambah data guru</button></div></article>
+      <p class="notice"><b>Catatan prototype:</b> data disimpan hanya di browser ini. Jangan gunakan data pribadi siswa/guru sungguhan sampai sistem backend dan keamanan selesai dibuat.</p>
+    </section>
+    <section id="students" class="page hidden">
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">ADMINISTRASI</p><h3>Tambah siswa</h3></div></div>
+        <form id="student-form" class="form-grid">
+          <label>NIS<input name="nis" required placeholder="Contoh: 2026001"></label>
+          <label>Nama lengkap<input name="name" required placeholder="Nama siswa"></label>
+          <label>Kelas<input name="class" required placeholder="Contoh: VII A"></label>
+          <label>Tahun masuk<input name="year" type="number" min="2000" max="2100" required placeholder="2026"></label>
+          <button class="primary" type="submit">Simpan data siswa</button>
+        </form>
+      </div>
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">DATABASE LOKAL</p><h3>Daftar siswa</h3></div><input id="student-search" class="search" placeholder="Cari nama / NIS..."></div><div class="table-wrap"><table><thead><tr><th>NIS</th><th>Nama</th><th>Kelas</th><th>Tahun masuk</th><th></th></tr></thead><tbody id="student-table"></tbody></table></div></div>
+    </section>
+    <section id="teachers" class="page hidden">
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">ADMINISTRASI</p><h3>Tambah guru</h3></div></div>
+        <form id="teacher-form" class="form-grid">
+          <label>NIP / ID Guru<input name="nip" required placeholder="Nomor identitas guru"></label>
+          <label>Nama lengkap<input name="name" required placeholder="Nama guru"></label>
+          <label>Mata pelajaran<input name="subject" required placeholder="Contoh: Matematika"></label>
+          <label>Status<select name="status"><option>Aktif</option><option>Nonaktif</option></select></label>
+          <button class="primary" type="submit">Simpan data guru</button>
+        </form>
+      </div>
+      <div class="panel"><div class="panel-head"><div><p class="eyebrow">DATABASE LOKAL</p><h3>Daftar guru</h3></div><input id="teacher-search" class="search" placeholder="Cari nama / NIP..."></div><div class="table-wrap"><table><thead><tr><th>NIP / ID</th><th>Nama</th><th>Mata pelajaran</th><th>Status</th><th></th></tr></thead><tbody id="teacher-table"></tbody></table></div></div>
+    </section>
+    <footer>© SMP ALKHER BEJI · Sistem Informasi Sekolah · Prototype 0.1</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
